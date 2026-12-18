@@ -1,0 +1,32 @@
+# Konfigurasi joystick_teleop. Indeks default = layout Xbox.
+# WAJIB dicek:  ros2 run joy joy_node   lalu   ros2 run stm32_bridge joy_probe
+joystick_teleop:
+  ros__parameters:
+    axis_forward: 1 # stik kiri atas/bawah = maju / mundur (T1..T4)
+    axis_forward_scale: 1.0 # ganti -1.0 jika arahnya terbalik
+    axis_turn: 0 # stik kiri kiri/kanan = belok kiri (+1) / kanan (-1)
+    axis_turn_scale: 1.0 # ganti -1.0 jika arah belok kiri/kanan terbalik
+    axis_vertical: 4 # stik kanan atas/bawah = naik / turun (T5-T6)
+    axis_vertical_scale: 1.0 # ganti -1.0 jika arahnya terbalik
+    deadzone: 0.08
+    analog_min: 0.1 # dorongan awal saat stik mulai bergerak (10% -> 100% di pojok saat speed=1.0)
+    analog_use_speed_limit: true # true: stik analog mengikuti batas 'speed' (Y/A)
+    btn_arm: [7] # START  -> jalankan thruster
+    btn_kill: [6] # BACK   -> matikan thruster
+    btn_speed_up: 3 # Y
+    btn_speed_down: 0 # A
+    btn_manual_fwd: 5 # RB (tahan = maju dengan kecepatan 'speed')
+    btn_manual_rev: 4 # LB (tahan = mundur dengan kecepatan 'speed')
+    speed_initial: 0.3 # 30 % dari thrust penuh
+    speed_min: 0.1
+    speed_max: 1.0
+    speed_step: 0.1
+    # Mapping thruster T1..T6 (0 = tidak ikut, negatif = arah dibalik)
+    gains_left: [1.0, 1.0, 0.0, 0.0, 0.0, 0.0] # T1-T2 sisi kiri (maju/mundur + belok kanan)
+    gains_right: [0.0, 0.0, 1.0, 1.0, 0.0, 0.0] # T3-T4 sisi kanan (maju/mundur + belok kiri)
+    gains_vertical: [0.0, 0.0, 0.0, 0.0, 1.0, 1.0] # T5-T6 naik / turun
+    rate_hz: 50.0
+    joy_timeout: 0.0 # 0.0 = gerak terus selama stik/tombol ditahan; isi >0 (mis. 0.5) jika butuh timeout /joy
+    ramp_rate: 1.0 # perubahan maksimum per detik (0 = mati)
+    require_neutral_to_arm: true
+    require_stm_link: true
