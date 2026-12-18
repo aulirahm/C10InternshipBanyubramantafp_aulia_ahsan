@@ -1,5 +1,5 @@
 <div align="center">
-Final Project Kelompok 4 Programming
+# Final Project Kelompok 4 Programming
 </div>
 
 Ini adalah proyek sederhana untuk belajar cara menggerakkan thruster dengan menggunakan ros2 dan stm32.
@@ -9,7 +9,7 @@ Ini adalah proyek sederhana untuk belajar cara menggerakkan thruster dengan meng
 - ROS 2 sudah terpasang
 - Segala kebutuhan telah tersedia dan saling menyambung sesuai dengan kebutuhan. 
 
-# Cara menggunakan :
+## Cara menggunakan :
 
 1. Buka terminal dan jalankan :
 ```
@@ -28,7 +28,7 @@ Catat nomornya, lalu sesuaikan di `config/teleop.yaml`
 ros2 launch stm32_bridge teleop.launch.py port:=/dev/ttyUSB0
 ```
 
-Petunjuk kontrol kapal
+## Petunjuk kontrol kapal
 Selama belum ter-arm, kapal tidak bergerak. Itu disengaja, supaya thruster tidak menyala tanpa sengaja saat sistem dihidupkan. Jadi, tekan START terlebih dahulu untuk dis-arm.
 |-----|-----|-----|
 | Stik kiri Y	| axis 1	| Maju / mundur	T1-T4 |
